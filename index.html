@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animación Canvas Interactiva - ES6+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Animación Canvas Interactiva</h1>
+            <p class="subtitle">Manipulación DOM + Canvas API + Event Loop + requestAnimationFrame</p>
+        </header>
+
+        <main>
+            <!-- Canvas para la animación -->
+            <section class="canvas-section">
+                <canvas id="animationCanvas" width="800" height="500"></canvas>
+                <div class="fps-counter" id="fpsCounter">FPS: 0</div>
+            </section>
+
+            <!-- Panel de control -->
+            <section class="controls-panel">
+                <div class="control-group">
+                    <h2>🎮 Controles</h2>
+                    
+                    <div class="control-item">
+                        <label for="speedSlider">Velocidad:</label>
+                        <input 
+                            type="range" 
+                            id="speedSlider" 
+                            min="0.5" 
+                            max="3" 
+                            step="0.1" 
+                            value="1"
+                            class="slider"
+                        >
+                        <span id="speedValue">1.0</span>
+                    </div>
+
+                    <div class="control-item">
+                        <label for="sizeSlider">Tamaño (px):</label>
+                        <input 
+                            type="range" 
+                            id="sizeSlider" 
+                            min="10" 
+                            max="100" 
+                            step="5" 
+                            value="30"
+                            class="slider"
+                        >
+                        <span id="sizeValue">30</span>
+                    </div>
+
+                    <div class="control-item">
+                        <label for="quantitySlider">Cantidad de círculos:</label>
+                        <input 
+                            type="range" 
+                            id="quantitySlider" 
+                            min="1" 
+                            max="50" 
+                            step="1" 
+                            value="5"
+                            class="slider"
+                        >
+                        <span id="quantityValue">5</span>
+                    </div>
+
+                    <div class="control-item checkbox-group">
+                        <label>
+                            <input type="checkbox" id="gravityToggle" checked>
+                            Gravedad Activada
+                        </label>
+                        <label>
+                            <input type="checkbox" id="trailToggle" checked>
+                            Mostrar Rastro
+                        </label>
+                        <label>
+                            <input type="checkbox" id="bounceToggle" checked>
+                            Colisiones
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">▶ Iniciar</button>
+                        <button id="pauseBtn" class="btn btn-secondary">⏸ Pausar</button>
+                        <button id="resetBtn" class="btn btn-danger">🔄 Reiniciar</button>
+                    </div>
+                </div>
+
+                <!-- Panel de estadísticas -->
+                <div class="stats-panel">
+                    <h3>📊 Estadísticas</h3>
+                    <div id="statsContainer" class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Marcos:</span>
+                            <span class="stat-value" id="frameCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Tiempo (ms):</span>
+                            <span class="stat-value" id="elapsedTime">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Objetos activos:</span>
+                            <span class="stat-value" id="activeObjects">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Estado:</span>
+                            <span class="stat-value" id="animationState">Detenido</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Información técnica -->
+        <footer class="info-panel">
+            <details>
+                <summary>📚 Conceptos Técnicos Implementados</summary>
+                <div class="info-content">
+                    <ul>
+                        <li><strong>IIFE (Patrón de Módulo):</strong> Función autoinvocada que encapsula todo el estado y previene contaminación global.</li>
+                        <li><strong>Closures:</strong> Las funciones internas retienen acceso al estado de la animación (particles, config, gameState).</li>
+                        <li><strong>Arrow Functions:</strong> Utilizadas en event listeners para preservar el contexto `this` lexical.</li>
+                        <li><strong>Event Loop:</strong> requestAnimationFrame se sincroniza con el ciclo de renderizado del navegador (~60 FPS).</li>
+                        <li><strong>Manipulación DOM:</strong> querySelector, addEventListener, classList, setAttribute dinámico.</li>
+                        <li><strong>Canvas API:</strong> Contexto 2D, clearRect, beginPath, arc, fillRect, stroke.</li>
+                        <li><strong>Delta Time (dt):</strong> Movimiento independiente de FPS para suavidad uniforme.</li>
+                        <li><strong>Optimización de Memoria:</strong> cancelAnimationFrame al pausar, limpieza de listeners, detección de fugas.</li>
+                        <li><strong>Variables CSS:</strong> Uso de --primary-color, --secondary-color para temas sin inline styles.</li>
+                    </ul>
+                </div>
+            </details>
+        </footer>
+    </div>
+
+    <!-- Script con IIFE + Closures + ES6+ -->
+    <script src="app.js" defer></script>
+</body>
+</html>
